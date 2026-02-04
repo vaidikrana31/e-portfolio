@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaidik Rana | Cybersec & Dev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyber-red: #ff003c;
+            --cyber-dark: #050505;
+            --cyber-gray: #1a1a1a;
+            --text-main: #e0e0e0;
+            --dim-red: rgba(255, 0, 60, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--cyber-dark);
+            color: var(--text-main);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -2;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 99;
+            animation: scanlineMove 1s linear infinite;
+        }
+
+        @keyframes scanlineMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 4px; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- HEADER (Updated Without Photo) --- */
+        header {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 2px solid var(--cyber-red);
+            padding-left: 40px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 5.5rem;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+            cursor: pointer;
+            line-height: 0.9;
+        }
+        
+        h1:hover {
+            color: var(--cyber-red);
+            text-shadow: 0 0 15px var(--cyber-red);
+        }
+
+        .role {
+            font-size: 1.2rem;
+            color: var(--cyber-red);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeIn 2s 1s forwards;
+        }
+
+        .location-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+            background: rgba(255, 0, 60, 0.08);
+            border: 1px solid var(--cyber-red);
+            padding: 12px 25px;
+            display: inline-block;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.15);
+            margin-bottom: 20px;
+            max-width: fit-content;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 1s 1.5s forwards;
+        }
+
+        /* --- SECTIONS --- */
+        section { margin-bottom: 120px; }
+
+        h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            color: var(--cyber-red);
+            border-bottom: 1px solid var(--cyber-red);
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        /* --- TERMINAL EFFECT --- */
+        .terminal-window {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid #333;
+            border-top: 20px solid var(--cyber-red);
+            padding: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.1);
+            min-height: 250px;
+        }
+
+        .typewriter-text {
+            white-space: pre-wrap;
+            color: #ccc;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: var(--cyber-red);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- CARDS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--cyber-gray);
+            border: 1px solid #333;
+            padding: 25px;
+            position: relative;
+            transition: 0.2s;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: var(--cyber-red);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--cyber-red);
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .card h4 {
+            color: var(--cyber-red);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #aaa;
+            flex-grow: 1;
+        }
+
+        .tech-stack { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: var(--dim-red);
+            color: var(--cyber-red);
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            border: 1px solid var(--cyber-red);
+        }
+
+        footer {
+            border-top: 1px solid #333;
+            padding: 50px 0;
+            text-align: center;
+        }
+        .contact-links a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            border-bottom: 1px solid var(--cyber-red);
+            transition: 0.3s;
+        }
+        .contact-links a:hover {
+            background: var(--cyber-red);
+            color: #000;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            header { border-left: none; padding-left: 0; text-align: center; padding-top: 80px;}
+            .location-badge { margin: 0 auto 30px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        
+        <header>
+            <h1 class="scramble-text">VAIDIK RANA</h1>
+            <div class="role">ENGINEERING STUDENT | CYBERSECURITY | JAVA & C PROGRAMMER</div>
+            
+            <div class="location-badge">
+                📍 Graphic Era Hill University // B.Tech Spec. Cybersecurity
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>01 // SYSTEM_PROFILE</h2>
+            <div class="terminal-window">
+                <div class="header" style="color:#666; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:5px;">
+                    root@vaidik:~# ./display_bio.sh
+                </div>
+                <span id="typewriter" class="typewriter-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>02 // ARSENAL</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Languages</h3>
+                    <div class="tech-stack">
+                        <span class="tag">Java</span>
+                        <span class="tag">C</span>
+                        <span class="tag">C++</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Core Concepts</h3>
+                    <div class="tech-stack">
+                        <span class="tag">DSA</span>
+                        <span class="tag">OOP</span>
+                        <span class="tag">OS</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Cybersecurity</h3>
+                    <div class="tech-stack">
+                        <span class="tag">Deadlocks</span>
+                        <span class="tag">System Security</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Tools</h3>
+                    <div class="tech-stack">
+                        <span class="tag">Java Swing</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>03 // DEPLOYED_PROJECTS</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Combating Loneliness</h3>
+                    <h4>Human-Centered Innovation</h4>
+                    <p>A Design Thinking project addressing social isolation in urban apartments. Proposed a smart engagement system to improve mental well-being and community belonging.</p>
+                    <div class="tech-stack">
+                        <span class="tag">Design Thinking</span>
+                        <span class="tag">UI Planning</span>
+                        <span class="tag">User Research</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Deadlock Puzzle Game</h3>
+                    <h4>Java • Swing • OOP</h4>
+                    <p>An interactive application built at Graphic Era Hill University to visualize resource allocation and safe state analysis in Operating Systems.</p>
+                    <div class="tech-stack">
+                        <span class="tag">Logic Design</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>No Dues System</h3>
+                    <h4>C • Java • Institutional Management</h4>
+                    <p>A secure digital clearance workflow designed to manage university forms, optimizing institutional efficiency and reducing data integrity risks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strengths">
+            <h2>04 // ATTRIBUTES</h2>
+            <div class="card" style="clip-path: none; border-left: 4px solid var(--cyber-red);">
+                <ul class="strengths-list" style="list-style: none; line-height: 2;">
+                    <li>>> Strong problem-solving mindset</li>
+                    <li>>> Quick learner and adaptable</li>
+                    <li>>> Logical and analytical thinking</li>
+                    <li>>> Real-world theoretical applications</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <div class="contact-links">
+                <a href="mailto:your.email@example.com">Email</a>
+                <a href="#">GitHub</a>
+                <a href="https://www.linkedin.com/in/vaidik-rana-cybersecurity" target="_blank">LinkedIn</a>
+            </div>
+            <p style="margin-top: 30px; color: #444; font-size: 0.8rem;">
+                SYSTEM STATUS: OPTIMAL | © 2026 Vaidik Rana
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // RED DIGITAL RAIN
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890@#$%^&*';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        for(let x = 0; x < columns; x++) drops[x] = 1;
+
+        function drawRain() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff003c'; 
+            ctx.font = fontSize + 'px monospace';
+            for(let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawRain, 33);
+
+        // TEXT SCRAMBLE DECODER
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                this.update = this.update.bind(this);
+            }
+            setText(newText) {
+                const oldText = this.el.innerText;
+                const length = Math.max(oldText.length, newText.length);
+                const promise = new Promise((resolve) => this.resolve = resolve);
+                this.queue = [];
+                for (let i = 0; i < length; i++) {
+                    const from = oldText[i] || '';
+                    const to = newText[i] || '';
+                    const start = Math.floor(Math.random() * 40);
+                    const end = start + Math.floor(Math.random() * 40);
+                    this.queue.push({ from, to, start, end });
+                }
+                cancelAnimationFrame(this.frameRequest);
+                this.frame = 0;
+                this.update();
+                return promise;
+            }
+            update() {
+                let output = '';
+                let complete = 0;
+                for (let i = 0, n = this.queue.length; i < n; i++) {
+                    let { from, to, start, end, char } = this.queue[i];
+                    if (this.frame >= end) {
+                        complete++;
+                        output += to;
+                    } else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) {
+                            char = this.randomChar();
+                            this.queue[i].char = char;
+                        }
+                        output += `<span style="color: #ff003c; opacity: 0.5;">${char}</span>`;
+                    } else {
+                        output += from;
+                    }
+                }
+                this.el.innerHTML = output;
+                if (complete === this.queue.length) {
+                    this.resolve();
+                } else {
+                    this.frameRequest = requestAnimationFrame(this.update);
+                    this.frame++;
+                }
+            }
+            randomChar() {
+                return this.chars[Math.floor(Math.random() * this.chars.length)];
+            }
+        }
+
+        const el = document.querySelector('.scramble-text');
+        const fx = new TextScramble(el);
+        const next = () => {
+            fx.setText('VAIDIK RANA').then(() => {
+                setTimeout(next, 4000); 
+            });
+        };
+        next(); 
+
+        // TYPEWRITER EFFECT
+        const textToType = `> B.Tech Cybersecurity Student at Graphic Era Hill University.\n\n> I apply human-centered innovation to solve urban social challenges and build secure, efficient software systems.\n\n> My focus is on software development, problem analysis, and digital system security.`;
+        
+        const typeWriterElement = document.getElementById('typewriter');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typeWriterElement.innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 20); 
+            }
+        }
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting && i === 0) {
+                    typeWriter();
+                }
+            });
+        });
+        observer.observe(document.querySelector('.terminal-window'));
+
+    </script>
+</body>
+</html>
